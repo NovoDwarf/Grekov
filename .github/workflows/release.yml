@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for project in Grekov Grekov.Abstractions Grekov.Binary Grekov.Providers.Binary Grekov.Providers.FileSystem Grekov.Readers.Abstractions Grekov.Readers.Json Grekov.Readers.Toml Grekov.Readers.Xml Grekov.Readers.Yaml Grekov.Storages.Database Grekov.Storages.InMemory; do
+          for project in Grekov Grekov.Abstractions Grekov.Binary Grekov.Providers.Binary Grekov.Providers.FileSystem Grekov.Readers.Abstractions Grekov.Readers.Json Grekov.Readers.Toml Grekov.Readers.Xml Grekov.Readers.Yaml Grekov.Storages.Abstractions Grekov.Storages.EntityFramework Grekov.Storages.InMemory; do
             dotnet pack "Sources/$project/$project.csproj" -c Release -o "$GITHUB_WORKSPACE/packages" -p:Version="$VERSION" -p:GeneratePackageOnBuild=false -p:ContinuousIntegrationBuild=true
           done
       - uses: actions/upload-artifact@v4

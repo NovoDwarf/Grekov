@@ -1,5 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     
+    <PropertyGroup>
+        <Description>Shared base class for Grekov definition storage providers.</Description>
+    </PropertyGroup>
+
     <ItemGroup>
       <ProjectReference Include="..\Grekov.Abstractions\Grekov.Abstractions.csproj" />
     </ItemGroup>
