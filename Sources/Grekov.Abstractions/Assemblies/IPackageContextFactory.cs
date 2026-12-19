@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Interfaces.Assemblies;
+using Grekov.Abstractions.Packaging;
 
-namespace Grekov.Abstractions.Interfaces.Packaging;
+namespace Grekov.Abstractions.Assemblies;
 
 public interface IPackageContextFactory
 {

@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Attributes;
+using Grekov.Abstractions.Definitions.Attributes;
 
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions;
 
 
 public abstract class Def

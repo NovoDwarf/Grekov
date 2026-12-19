@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using Grekov.Binary;
 
 namespace Grekov.Providers.Binary;
@@ -43,10 +44,8 @@ internal sealed class BinaryPackageContainer : IPackageContainer
 			.Select(static entry => entry.Path)];
 	}
 
-	public void Dispose()
-	{
-		_archive.Dispose();
-	}
+	public void Dispose() 
+		=> _archive.Dispose();
 
 	private static GpakSectionType GetSectionType(PackageContentType type)
 	{

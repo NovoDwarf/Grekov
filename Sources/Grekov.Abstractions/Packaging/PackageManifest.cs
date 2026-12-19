@@ -1,4 +1,6 @@
-namespace Grekov.Abstractions;
+using Grekov.Abstractions.Packaging.Dependencies;
+
+namespace Grekov.Abstractions.Packaging;
 
 public sealed class PackageManifest
 {

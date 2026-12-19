@@ -1,4 +1,4 @@
-namespace Grekov.Extensions;
+namespace Grekov.Providers.FileSystem;
 
 public sealed class FileSystemOptions
 {

@@ -1,7 +1,6 @@
 using Grekov.Builders;
-using Grekov.Readers.Toml;
 
-namespace Grekov.Extensions;
+namespace Grekov.Readers.Toml.Extensions;
 
 public static class GrekovReaderBuilderExtensions
 {

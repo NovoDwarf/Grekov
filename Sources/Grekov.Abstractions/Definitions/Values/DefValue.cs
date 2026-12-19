@@ -1,6 +1,4 @@
-using Grekov.Abstractions.Enums;
-
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions.Values;
 
 public sealed class DefValue
 {

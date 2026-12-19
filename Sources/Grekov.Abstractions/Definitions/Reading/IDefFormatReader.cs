@@ -1,4 +1,6 @@
-namespace Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Packaging;
+
+namespace Grekov.Abstractions.Definitions.Reading;
 
 public interface IDefFormatReader
 {

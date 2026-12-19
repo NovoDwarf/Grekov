@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions;
 
 public readonly record struct DefId : IParsable<DefId>
 {

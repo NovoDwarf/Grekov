@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Enums;
+using Grekov.Abstractions.Definitions.Validation;
 
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Packaging.Diagnostics;
 
 public sealed record PackageIssue(PackageIssueSeverity Severity, string Code, string Message, PackageIssueFlags Flags = PackageIssueFlags.None)
 {

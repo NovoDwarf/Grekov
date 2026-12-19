@@ -1,4 +1,5 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Packaging;
 using Grekov.Packaging.Entities;
 
 namespace Grekov.Packaging.Services;

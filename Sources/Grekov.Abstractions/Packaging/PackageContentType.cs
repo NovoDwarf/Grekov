@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Packaging;
 
 public enum PackageContentType
 {

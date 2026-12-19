@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces.Packaging;
+namespace Grekov.Abstractions.Packaging.Settings;
 
 public interface IPackageSettingsStore
 {

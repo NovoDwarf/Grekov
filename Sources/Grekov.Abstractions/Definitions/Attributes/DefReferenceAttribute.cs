@@ -1,4 +1,6 @@
-namespace Grekov.Abstractions.Attributes;
+using Grekov.Abstractions.Definitions.Validation;
+
+namespace Grekov.Abstractions.Definitions.Attributes;
 
 /// <summary>
 /// Requires a <see cref="DefRef"/> to resolve to its declared definition type.

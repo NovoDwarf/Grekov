@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Enums;
+namespace Grekov.Abstractions.Packaging.Diagnostics;
 
 [Flags]
 public enum PackageIssueFlags

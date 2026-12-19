@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces.Definitions;
+namespace Grekov.Abstractions.Definitions.Values;
 
 public interface IDefValueConverter
 {

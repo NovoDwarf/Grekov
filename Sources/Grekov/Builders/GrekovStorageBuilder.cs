@@ -1,4 +1,5 @@
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Catalog;
+using Grekov.Abstractions.Definitions.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Builders;

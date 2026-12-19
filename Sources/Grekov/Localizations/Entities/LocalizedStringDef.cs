@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Attributes;
 
 namespace Grekov.Localizations.Entities;
 

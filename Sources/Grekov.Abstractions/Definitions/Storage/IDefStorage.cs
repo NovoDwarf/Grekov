@@ -1,4 +1,6 @@
-namespace Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Catalog;
+
+namespace Grekov.Abstractions.Definitions.Storage;
 
 public interface IDefStorage : IDefCatalog
 {

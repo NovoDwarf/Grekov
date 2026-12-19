@@ -1,6 +1,10 @@
 using System.Collections;
 using System.Globalization;
 using Grekov.Abstractions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Definitions.Validation;
+using Grekov.Abstractions.Definitions.Values;
+using Grekov.Abstractions.Packaging;
 using Grekov.Definitions.Registry;
 using Grekov.Readers.Abstractions;
 using NovoDwarf.FS.Files.Interfaces;
@@ -16,13 +20,7 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
 
     private readonly IDeserializer _deserializer;
 
-    public DefYamlReader(
-        DefTypeRegistry typeRegistry,
-        IPathParser pathParser,
-        IFileStreamer fileStreamer,
-        DefIssueRegistry issues,
-        IDeserializer deserializer)
-        : base(typeRegistry, pathParser, fileStreamer, issues)
+    public DefYamlReader(DefTypeRegistry typeRegistry, IPathParser pathParser, IFileStreamer fileStreamer, DefIssueRegistry issues, IDeserializer deserializer) : base(typeRegistry, pathParser, fileStreamer, issues)
     {
         _deserializer = deserializer;
     }
@@ -35,14 +33,11 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
         ArgumentException.ThrowIfNullOrWhiteSpace(manifestPath);
 
         using var stream = FileStreamer.OpenRead(manifestPath);
-
         return ReadManifest(stream, manifestPath);
     }
 
-    public override PackageManifest ReadManifest(Stream stream)
-    {
-        return ReadManifest(stream, "<stream>");
-    }
+    public override PackageManifest ReadManifest(Stream stream) 
+        => ReadManifest(stream, "<stream>");
 
     private PackageManifest ReadManifest(Stream stream, string source)
     {
@@ -51,8 +46,7 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
             using var reader = new StreamReader(stream);
 
             var manifest = _deserializer.Deserialize<PackageManifest>(reader)
-                           ?? throw new InvalidDataException(
-                               "YAML manifest does not contain a valid package manifest.");
+                           ?? throw new InvalidDataException("YAML manifest does not contain a valid package manifest.");
 
             if (string.IsNullOrWhiteSpace(manifest.Id) && !string.Equals(source, "<stream>", StringComparison.Ordinal))
                 manifest.Id = PathParser.GetDirectoryName(source);
@@ -68,7 +62,6 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
     protected override Dictionary<string, object?> Deserialize(Stream stream)
     {
         using var reader = new StreamReader(stream);
-
         return _deserializer.Deserialize<Dictionary<string, object?>>(reader);
     }
 
@@ -88,9 +81,7 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
     }
 
     protected override IEnumerable<KeyValuePair<string, object?>> GetProperties(Dictionary<string, object?> document)
-    {
-        return document;
-    }
+        => document;
 
     protected override DefValue ReadValue(object? value, DefReadContext context)
     {
@@ -110,14 +101,10 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
         foreach (DictionaryEntry pair in document)
         {
             if (pair.Key is not string name || string.IsNullOrWhiteSpace(name))
-            {
                 throw new InvalidDataException("YAML object field names must be non-empty strings.");
-            }
 
-            if (!values.TryAdd(name, ReadValue(pair.Value, context)))
-            {
+            if (!values.TryAdd(name, ReadValue(pair.Value, context))) 
                 Issues.Add(DefIssues.DuplicateField(context.PackageId, context.ResourcePath, name));
-            }
         }
 
         return DefValue.ObjectValue(values);
@@ -127,10 +114,8 @@ internal sealed class DefYamlReader : DefStructuredReader<Dictionary<string, obj
     {
         var values = new DefValue[array.Count];
 
-        for (var i = 0; i < array.Count; i++)
-        {
+        for (var i = 0; i < array.Count; i++) 
             values[i] = ReadValue(array[i], context);
-        }
 
         return DefValue.ListValue(values);
     }

@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Packaging;
 
 namespace Grekov.Definitions.Scanning;
 

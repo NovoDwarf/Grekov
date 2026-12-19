@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces.Packaging;
+namespace Grekov.Abstractions.Packaging;
 
 public interface IPackageService
 {

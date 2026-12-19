@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using NovoDwarf.FS.Directories.Interfaces;
 using NovoDwarf.FS.Files.Interfaces;
 using NovoDwarf.FS.Paths.Interfaces;
@@ -37,10 +38,8 @@ internal sealed class FileSystemPackageContainer : IPackageContainer
         _root = _pathResolver.GetFullPath(root);
     }
 
-    public bool Exists(PackageContentType type, string path)
-    {
-        return _fileMetadata.Exists(GetFullPath(type, path));
-    }
+    public bool Exists(PackageContentType type, string path) 
+        => _fileMetadata.Exists(GetFullPath(type, path));
 
     public Stream OpenRead(PackageContentType type, string path)
     {
@@ -65,19 +64,15 @@ internal sealed class FileSystemPackageContainer : IPackageContainer
         return
         [..
             _fileSearcher
-                .EnumerateFiles(directory, "*", SearchOption.AllDirectories)
-                .Select(file => _pathResolver.GetRelativePath(root, file))
+            .EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+            .Select(file => _pathResolver.GetRelativePath(root, file))
         ];
     }
 
-    public void Dispose()
-    {
-    }
+    public void Dispose() { }
 
     private string GetFullPath(PackageContentType type, string path)
-    {
-        return _pathCombiner.Combine(GetDirectoryPath(type), path);
-    }
+        => _pathCombiner.Combine(GetDirectoryPath(type), path);
 
     private string GetDirectoryPath(PackageContentType type)
     {

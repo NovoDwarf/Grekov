@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Catalog;
 
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions.Validation;
 
 /// <summary>
 /// Describes the annotated member and the catalog available during loading.

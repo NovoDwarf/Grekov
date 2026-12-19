@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces.Assemblies;
+namespace Grekov.Abstractions.Assemblies;
 
 public interface IEntrypoint
 {

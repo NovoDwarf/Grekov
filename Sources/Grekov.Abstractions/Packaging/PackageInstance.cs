@@ -1,6 +1,8 @@
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging.Dependencies;
+using Grekov.Abstractions.Packaging.Diagnostics;
+using Grekov.Abstractions.Packaging.Providers;
 
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Packaging;
 
 public sealed class PackageInstance
 {

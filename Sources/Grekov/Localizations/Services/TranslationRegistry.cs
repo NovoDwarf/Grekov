@@ -1,4 +1,4 @@
-using Grekov.Abstractions.Interfaces.Localizations;
+using Grekov.Abstractions.Localizations;
 using Grekov.Localizations.Entities;
 
 namespace Grekov.Localizations.Services;

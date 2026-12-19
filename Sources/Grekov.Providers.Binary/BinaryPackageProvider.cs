@@ -1,6 +1,7 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using Grekov.Binary;
 using Grekov.Extensions;
 using Microsoft.Extensions.Options;
@@ -124,7 +125,7 @@ internal sealed class BinaryPackageProvider : IPackageProvider
         var entry = index.Entries.Single();
 
         if (!_readerRegistry.TryResolve(entry.Path, out var reader))
-            throw new InvalidDataException("No definition reader is registered " + $"for manifest [{entry.Path}].");
+            throw new InvalidDataException($"No definition reader is registered for manifest [{entry.Path}].");
 
         using var stream = archive.OpenEntry(GpakSectionType.Manifest, entry);
 

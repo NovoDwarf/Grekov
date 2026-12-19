@@ -1,8 +1,9 @@
 using System.Runtime.CompilerServices;
 using System.Reflection;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Attributes;
+using Grekov.Abstractions.Definitions.Values;
 
 namespace Grekov.Definitions.Materializations;
 

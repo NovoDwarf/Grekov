@@ -1,7 +1,6 @@
 using Grekov.Builders;
-using Grekov.Storages.InMemory;
 
-namespace Grekov.Extensions;
+namespace Grekov.Storages.InMemory.Extensions;
 
 public static class GrekovStorageBuilderExtensions
 {

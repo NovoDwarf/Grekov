@@ -1,8 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Validation;
 
 namespace Grekov.Definitions.Registry;
 

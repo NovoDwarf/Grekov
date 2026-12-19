@@ -1,5 +1,5 @@
 
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions.Validation;
 
 public static class DefIssues
 {

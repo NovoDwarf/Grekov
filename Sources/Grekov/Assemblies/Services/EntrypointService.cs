@@ -1,7 +1,7 @@
 using System.Reflection;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Assemblies;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Assemblies;
+using Grekov.Abstractions.Packaging;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Assemblies.Services;

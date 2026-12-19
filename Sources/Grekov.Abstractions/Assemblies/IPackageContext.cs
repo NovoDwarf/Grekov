@@ -1,7 +1,7 @@
 using System.Reflection;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 
-namespace Grekov.Abstractions.Interfaces.Assemblies;
+namespace Grekov.Abstractions.Assemblies;
 
 public interface IPackageContext
 {

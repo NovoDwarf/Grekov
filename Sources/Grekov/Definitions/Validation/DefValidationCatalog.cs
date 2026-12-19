@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Catalog;
 
 namespace Grekov.Definitions.Validation;
 

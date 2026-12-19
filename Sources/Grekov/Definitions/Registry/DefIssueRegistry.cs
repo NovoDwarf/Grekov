@@ -1,4 +1,5 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Definitions.Validation;
 
 namespace Grekov.Definitions.Registry;
 

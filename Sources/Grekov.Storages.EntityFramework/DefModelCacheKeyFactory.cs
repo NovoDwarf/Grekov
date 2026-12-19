@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
-namespace Grekov.Storages.Database;
+namespace Grekov.Storages.EntityFramework;
 
 internal sealed class DefModelCacheKeyFactory : IModelCacheKeyFactory
 {
 	public object Create(DbContext context, bool designTime)
 	{
-		var definitions = (DefDbContext)context;
-		
-		return (context.GetType(), definitions.SchemaKey, designTime);
+		return context is DefDbContext defContext
+			? (context.GetType(), defContext.SchemaKey, designTime)
+			: (context.GetType(), designTime);
 	}
 }

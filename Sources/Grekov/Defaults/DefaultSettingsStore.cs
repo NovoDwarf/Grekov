@@ -1,4 +1,4 @@
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging.Settings;
 
 namespace Grekov.Defaults;
 

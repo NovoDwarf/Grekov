@@ -1,5 +1,4 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
 
 namespace Grekov.Storages.InMemory;
 

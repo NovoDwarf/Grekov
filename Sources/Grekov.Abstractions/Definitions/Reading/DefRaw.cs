@@ -1,4 +1,6 @@
-namespace Grekov.Abstractions;
+using Grekov.Abstractions.Definitions.Values;
+
+namespace Grekov.Abstractions.Definitions.Reading;
 
 public sealed class DefRaw
 {

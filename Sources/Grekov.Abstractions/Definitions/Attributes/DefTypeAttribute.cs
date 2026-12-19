@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Attributes;
+namespace Grekov.Abstractions.Definitions.Attributes;
 
 [AttributeUsage(AttributeTargets.Class)]
 public sealed class DefTypeAttribute : Attribute

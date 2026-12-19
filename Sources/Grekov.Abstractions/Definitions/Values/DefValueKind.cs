@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Enums;
+namespace Grekov.Abstractions.Definitions.Values;
 
 public enum DefValueKind
 {

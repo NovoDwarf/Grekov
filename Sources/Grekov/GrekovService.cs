@@ -1,7 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces;
-using Grekov.Abstractions.Interfaces.Definitions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Definitions.Storage;
+using Grekov.Abstractions.Packaging;
 using Grekov.Assemblies.Services;
 using Grekov.Definitions;
 using Grekov.Definitions.Registry;

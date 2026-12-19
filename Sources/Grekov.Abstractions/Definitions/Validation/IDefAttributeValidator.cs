@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using Grekov.Abstractions.Attributes;
 
-namespace Grekov.Abstractions.Interfaces.Definitions;
+namespace Grekov.Abstractions.Definitions.Validation;
 
 public interface IDefAttributeValidator<in TAttribute> where TAttribute : DefValidationAttribute
 {

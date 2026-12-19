@@ -1,4 +1,6 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
 
 namespace Grekov.Definitions.Indexing;
 

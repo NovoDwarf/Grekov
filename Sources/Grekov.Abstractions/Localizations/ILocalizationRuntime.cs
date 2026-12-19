@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces.Localizations;
+namespace Grekov.Abstractions.Localizations;
 
 public interface ILocalizationRuntime
 {

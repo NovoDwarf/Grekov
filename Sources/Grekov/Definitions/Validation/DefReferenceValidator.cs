@@ -2,8 +2,9 @@ using System.Collections.Concurrent;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Attributes;
+using Grekov.Abstractions.Definitions.Validation;
 
 namespace Grekov.Definitions.Validation;
 

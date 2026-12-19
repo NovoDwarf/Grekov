@@ -1,6 +1,4 @@
-using System.Xml.Serialization;
-
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Packaging.Dependencies;
 
 public sealed record PackageDependency
 {

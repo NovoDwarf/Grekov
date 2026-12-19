@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Definitions.Validation;
 
 public sealed record DefIssue(
 	string PackageId, 

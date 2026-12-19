@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Exceptions;
+namespace Grekov.Abstractions.Definitions.Validation;
 
 /// <summary>Reports definition validation failures detected before definitions are stored.</summary>
 public sealed class DefValidationException : InvalidOperationException

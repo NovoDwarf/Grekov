@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions;
+namespace Grekov.Abstractions.Packaging.Dependencies;
 
 public enum PackageDependencyOperator
 {

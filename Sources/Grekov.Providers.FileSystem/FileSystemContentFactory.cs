@@ -1,4 +1,4 @@
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Providers.FileSystem;

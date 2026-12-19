@@ -1,4 +1,4 @@
-namespace Grekov.Abstractions.Interfaces;
+namespace Grekov.Abstractions;
 
 public interface IGrekovService
 {
