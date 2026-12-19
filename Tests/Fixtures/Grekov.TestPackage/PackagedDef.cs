@@ -1,8 +1,8 @@
  using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
+ using Grekov.Abstractions.Definitions;
+ using Grekov.Abstractions.Definitions.Attributes;
 
-
-namespace Grekov.TestPackage;
+ namespace Grekov.TestPackage;
 
 [DefType("Packaged")]
 public sealed class PackagedDef : Def

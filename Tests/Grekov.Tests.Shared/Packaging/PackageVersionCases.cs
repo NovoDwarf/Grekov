@@ -1,4 +1,5 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Packaging.Dependencies;
 using Xunit;
 
 namespace Grekov.Tests.Shared.Packaging;

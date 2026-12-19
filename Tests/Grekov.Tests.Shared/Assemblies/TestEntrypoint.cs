@@ -1,5 +1,4 @@
-using Grekov.Abstractions.Interfaces.Assemblies;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Assemblies;
 
 namespace Grekov.Tests.Shared.Assemblies;
 

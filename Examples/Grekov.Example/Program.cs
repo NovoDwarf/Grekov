@@ -1,9 +1,12 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
-using Grekov.Abstractions.Interfaces;
-using Grekov.Abstractions.Interfaces.Definitions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Attributes;
+using Grekov.Abstractions.Definitions.Catalog;
+using Grekov.Abstractions.Packaging;
 using Grekov.Extensions;
+using Grekov.Providers.FileSystem.Extensions;
+using Grekov.Readers.Xml.Extensions;
+using Grekov.Storages.InMemory.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Example;
@@ -80,7 +83,7 @@ internal static class Program
 
         foreach (var package in packages.Packages)
         {
-            Console.WriteLine($"  {package.Id} " + $"v{package.Version}");
+            Console.WriteLine($"  {package.Id} v{package.Version}");
             Console.WriteLine($"      Enabled : {package.Enabled}");
             Console.WriteLine($"      Errors  : {package.HasErrors}");
 
@@ -98,7 +101,7 @@ internal static class Program
 
         foreach (var package in packages.LoadOrder)
         {
-            Console.WriteLine($"  -> {package.Id} " + $"v{package.Version}");
+            Console.WriteLine($"  -> {package.Id} v{package.Version}");
         }
     }
 

@@ -1,5 +1,5 @@
 using Grekov.Definitions.Registry;
-using Grekov.Storages.Database;
+using Grekov.Storages.EntityFramework;
 using Microsoft.EntityFrameworkCore;
 
 namespace Grekov.Tests.Shared.Storages;

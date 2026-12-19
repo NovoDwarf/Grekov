@@ -1,5 +1,5 @@
-using Grekov.Abstractions;
-using Grekov.Abstractions.Enums;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 using Grekov.Tests.Shared.Definitions;
 using Grekov.Tests.Shared.Readers;
 
@@ -43,9 +43,7 @@ public sealed class DefJsonReaderTests(JsonReaderFixture fixture) : IClassFixtur
     public void StructuralPropertyNamesAreCaseInsensitive()
     {
         // Arrange
-        const string json = """
-            { "$TYPE": "Sample", "ID": "sample", "PARENT": "parent" }
-            """;
+        const string json = """{ "$TYPE": "Sample", "ID": "sample", "PARENT": "parent" }""";
 
         // Act
         var (definitions, issues) = fixture.Read(json);

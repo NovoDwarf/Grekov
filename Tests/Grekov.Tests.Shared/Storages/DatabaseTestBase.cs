@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Storage;
 using Grekov.Definitions.Registry;
-using Grekov.Storages.Database;
+using Grekov.Storages.EntityFramework;
 using Grekov.Tests.Shared.Definitions;
 using Grekov.Tests.Shared.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +32,7 @@ public abstract class DatabaseTestBase : IAsyncLifetime
     }
 
     protected IDefStorage Storage { get; }
+    protected IDefStorage OpenCachedStorage() => new EfDefStorage(_factory, cacheCatalog: true);
     protected IReadOnlyCollection<Type> DefinitionTypes { get; }
     
     public async Task InitializeAsync()
