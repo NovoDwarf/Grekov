@@ -1,4 +1,4 @@
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
 using NovoDwarf.FS.Paths.Interfaces;
 
 namespace Grekov.Definitions.Registry;

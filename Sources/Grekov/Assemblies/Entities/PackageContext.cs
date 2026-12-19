@@ -1,6 +1,6 @@
 using System.Reflection;
-using Grekov.Abstractions.Interfaces.Assemblies;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Assemblies;
+using Grekov.Abstractions.Packaging.Providers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Assemblies.Entities;

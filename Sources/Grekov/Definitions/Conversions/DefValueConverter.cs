@@ -1,5 +1,5 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 using Grekov.Definitions.Registry;
 
 namespace Grekov.Definitions.Conversions;

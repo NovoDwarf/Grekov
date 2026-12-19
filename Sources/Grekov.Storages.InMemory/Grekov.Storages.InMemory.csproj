@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovStorageInMemoryVersion)</Version>
-        <AssemblyVersion>$(GrekovStorageInMemoryAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovStorageInMemoryAssemblyVersion)</FileVersion>
+        <Description>In-memory definition storage for Grekov.</Description>
     </PropertyGroup>
 
     <ItemGroup>

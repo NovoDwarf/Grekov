@@ -1,5 +1,8 @@
-using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Definitions.Validation;
+using Grekov.Abstractions.Definitions.Values;
+using Grekov.Abstractions.Packaging;
 using Grekov.Definitions.Registry;
 using NovoDwarf.FS.Files.Interfaces;
 using NovoDwarf.FS.Paths.Interfaces;
@@ -36,7 +39,6 @@ public abstract class DefStructuredReader<TDocument> : IDefFormatReader
     public IReadOnlyList<DefRaw> ReadDefinitions(DefReadContext context)
     {
         using var stream = FileStreamer.OpenRead(context.ResourcePath);
-
         return ReadDefinitions(stream, context);
     }
 
@@ -98,9 +100,7 @@ public abstract class DefStructuredReader<TDocument> : IDefFormatReader
         };
     }
 
-    private string? ReadRequiredType(
-        TDocument document,
-        DefReadContext context)
+    private string? ReadRequiredType(TDocument document, DefReadContext context)
     {
         if (!TryGetValue(document, "$type", out var rawValue))
         {

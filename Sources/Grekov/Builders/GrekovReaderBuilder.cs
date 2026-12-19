@@ -1,4 +1,4 @@
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 

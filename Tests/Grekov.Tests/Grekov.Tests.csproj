@@ -25,7 +25,7 @@
         <None Include="../Fixtures/Grekov.TestPackage/bin/$(Configuration)/$(TargetFramework)/Grekov.Abstractions.dll" Link="TestPackage/Grekov.Abstractions.dll" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="../../Sources/Grekov.Storages.Database/Grekov.Storages.Database.csproj" />
+        <ProjectReference Include="..\..\Sources\Grekov.Storages.EntityFramework\Grekov.Storages.EntityFramework.csproj" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="../Grekov.Tests.Shared/Grekov.Tests.Shared.csproj" />

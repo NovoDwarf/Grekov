@@ -1,5 +1,6 @@
 using Grekov.Tests.Shared.Packaging;
 using Grekov.Abstractions;
+using Grekov.Abstractions.Packaging.Dependencies;
 using Grekov.Packaging.Services;
 
 namespace Grekov.Tests;

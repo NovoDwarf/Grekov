@@ -1,4 +1,6 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Packaging;
+using Grekov.Abstractions.Packaging.Diagnostics;
 
 namespace Grekov.Packaging.Services;
 
@@ -75,7 +77,7 @@ internal static class PackageGraph
                 if (!PackageVersionComparer.Satisfies(dependencyPackage.Version, dependency))
                 {
                     package.AddIssue(new PackageIssue(
-                        Grekov.Abstractions.Enums.PackageIssueSeverity.Error,
+                        PackageIssueSeverity.Error,
                         "dependency.version", $"Dependency [{dependency.PackageId}] version [{dependencyPackage.Version}] does not satisfy [{dependency.Operator} {dependency.Version}]."));
                     continue;
                 }

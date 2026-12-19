@@ -1,7 +1,6 @@
 using Grekov.Builders;
-using Grekov.Readers.Json;
 
-namespace Grekov.Extensions;
+namespace Grekov.Readers.Json.Extensions;
 
 public static class GrekovReaderBuilderExtensions
 {

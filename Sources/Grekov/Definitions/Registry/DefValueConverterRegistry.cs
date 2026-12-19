@@ -1,5 +1,5 @@
 using System.Reflection;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Grekov.Definitions.Registry;

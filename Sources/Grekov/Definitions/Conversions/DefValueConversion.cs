@@ -1,6 +1,6 @@
 using System.Globalization;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Enums;
+using Grekov.Abstractions.Definitions.Values;
 
 namespace Grekov.Definitions.Conversions;
 

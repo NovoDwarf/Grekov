@@ -2,8 +2,11 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Enums;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Definitions.Validation;
+using Grekov.Abstractions.Definitions.Values;
+using Grekov.Abstractions.Packaging;
 using Grekov.Definitions.Registry;
 using Microsoft.Extensions.Logging;
 using NovoDwarf.FS.Files.Interfaces;
@@ -48,10 +51,8 @@ public sealed class DefXmlReader : IDefFormatReader
 		return ReadManifest(stream, manifestPath);
 	}
 
-	public PackageManifest ReadManifest(Stream stream)
-	{
-		return ReadManifest(stream, "<stream>");
-	}
+	public PackageManifest ReadManifest(Stream stream) 
+		=> ReadManifest(stream, "<stream>");
 
 	public IReadOnlyList<DefRaw> ReadDefinitions(DefReadContext context)
 	{
@@ -100,8 +101,7 @@ public sealed class DefXmlReader : IDefFormatReader
 
 		if (!_typeRegistry.TryResolveByElementName(elementName, out var typeName))
 		{
-			_issues.Add(DefIssues.UnknownType(context.PackageId, context.ResourcePath, elementName,
-				GetLine(element), GetColumn(element)));
+			_issues.Add(DefIssues.UnknownType(context.PackageId, context.ResourcePath, elementName, GetLine(element), GetColumn(element)));
 			return null;
 		}
 
@@ -133,8 +133,7 @@ public sealed class DefXmlReader : IDefFormatReader
 
 		if (string.IsNullOrWhiteSpace(value))
 		{
-			_issues.Add(DefIssues.MissingId(context.PackageId, context.ResourcePath, GetLine(element),
-				GetColumn(element)));
+			_issues.Add(DefIssues.MissingId(context.PackageId, context.ResourcePath, GetLine(element), GetColumn(element)));
 			return null;
 		}
 
@@ -144,8 +143,7 @@ public sealed class DefXmlReader : IDefFormatReader
 		}
 		catch (Exception exception)when (exception is ArgumentException or FormatException)
 		{
-			_issues.Add(DefIssues.InvalidId(context.PackageId, context.ResourcePath, value, GetLine(element),
-				GetColumn(element), exception));
+			_issues.Add(DefIssues.InvalidId(context.PackageId, context.ResourcePath, value, GetLine(element), GetColumn(element), exception));
 			return null;
 		}
 	}
@@ -209,8 +207,7 @@ public sealed class DefXmlReader : IDefFormatReader
 				: DefValue.ListValue([.. children.Select(child => ReadElementValue(child, context, childPath))]);
 
 			if (_logger.IsEnabled(LogLevel.Trace))
-				_logger.LogTrace("XML [{Element}] -> field [{Field}] -> {Kind} ({Count})", element.Name.LocalName,
-					group.Key, value.Kind, value.Kind == DefValueKind.List ? value.List!.Count : 1);
+				_logger.LogTrace("XML [{Element}] -> field [{Field}] -> {Kind} ({Count})", element.Name.LocalName, group.Key, value.Kind, value.Kind == DefValueKind.List ? value.List!.Count : 1);
 
 			AddField(fields, group.Key, value, element, context);
 		}
@@ -245,8 +242,7 @@ public sealed class DefXmlReader : IDefFormatReader
 
 	private string? GetStructuralValue(XElement element, string name, DefReadContext context)
 	{
-		var attribute = element.Attributes().FirstOrDefault(attribute =>
-			attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase));
+		var attribute = element.Attributes().FirstOrDefault(attribute => attribute.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase));
 		var children = element.Elements()
 		                      .Where(child => child.Name.LocalName.Equals(name, StringComparison.OrdinalIgnoreCase))
 		                      .ToArray();

@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovReaderXmlVersion)</Version>
-        <AssemblyVersion>$(GrekovReaderXmlAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovReadersXmlAssemblyVersion)</FileVersion>
+        <Description>XML definition reader for Grekov.</Description>
     </PropertyGroup>
 
     <ItemGroup>

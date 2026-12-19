@@ -1,5 +1,6 @@
 using System.Runtime.Loader;
 using Grekov.Abstractions;
+using Grekov.Abstractions.Packaging;
 using Grekov.Assemblies.Services;
 using Grekov.Defaults;
 using Grekov.Tests.Shared.Packaging;

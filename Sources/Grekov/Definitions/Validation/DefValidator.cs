@@ -2,8 +2,10 @@ using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Attributes;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Attributes;
+using Grekov.Abstractions.Definitions.Catalog;
+using Grekov.Abstractions.Definitions.Validation;
 using Grekov.Definitions.Registry;
 using Microsoft.Extensions.DependencyInjection;
 

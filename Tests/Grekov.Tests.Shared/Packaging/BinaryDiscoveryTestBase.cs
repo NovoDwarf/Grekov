@@ -1,6 +1,9 @@
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using Grekov.Binary;
 using Grekov.Extensions;
+using Grekov.Providers.Binary.Extensions;
+using Grekov.Readers.Json.Extensions;
+using Grekov.Storages.InMemory.Extensions;
 using Grekov.Tests.Shared.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
@@ -24,12 +27,11 @@ public abstract class BinaryDiscoveryTestBase : IAsyncLifetime
         
         var manifest = Path.Combine(_directory.Path, "manifest.json");
         ArchivePath = Path.Combine(goodRoot, "valid.gpak");
+        
         await File.WriteAllTextAsync(manifest, """{"Id":"valid","Version":"1.0"}""");
 
-        await using (var output = File.Create(ArchivePath))
-        {
+        await using (var output = File.Create(ArchivePath)) 
             new GpakWriter().Write(output, new GpakPackage { Manifest = new GpakFile(manifest, "manifest.json") });
-        }
 
         var services = new ServiceCollection();
         services.AddGrekov(builder =>

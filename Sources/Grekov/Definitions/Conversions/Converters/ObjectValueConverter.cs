@@ -1,6 +1,5 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Enums;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 using Grekov.Definitions.Materializations;
 
 namespace Grekov.Definitions.Conversions.Converters;

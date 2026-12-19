@@ -1,6 +1,6 @@
 using System.Collections;
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 
 namespace Grekov.Definitions.Conversions.Converters;
 

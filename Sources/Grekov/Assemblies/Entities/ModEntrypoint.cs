@@ -1,6 +1,6 @@
-using Grekov.Abstractions.Interfaces.Assemblies;
+using Grekov.Abstractions.Assemblies;
 
-namespace Grekov.Core.Interfaces;
+namespace Grekov.Assemblies.Entities;
 
 public abstract class ModEntrypoint : IEntrypoint
 {

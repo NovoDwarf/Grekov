@@ -1,6 +1,7 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
-using Grekov.Abstractions.Interfaces.Packaging;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Packaging;
+using Grekov.Abstractions.Packaging.Providers;
 using Grekov.Extensions;
 using Microsoft.Extensions.Options;
 using NovoDwarf.FS.Directories.Interfaces;
@@ -104,8 +105,7 @@ internal sealed class FileSystemPackageProvider : IPackageProvider
                 if (manifestFiles.Length != 1)
                     throw new InvalidOperationException(manifestFiles.Length == 0
                         ? $"No manifest found in directory [{group.Key}]."
-                        : $"Multiple manifests found in directory [{group.Key}]: " +
-                          $"{string.Join(", ", manifestFiles)}");
+                        : $"Multiple manifests found in directory [{group.Key}]: {string.Join(", ", manifestFiles)}");
 
                 var manifestPath = manifestFiles[0];
 
@@ -134,5 +134,6 @@ internal sealed class FileSystemPackageProvider : IPackageProvider
     }
 
     private sealed record ManifestFile(string Directory, string ManifestPath, IDefFormatReader Reader);
+    
     private sealed record DiscoveredManifest(string Directory, string ManifestPath, PackageManifest Manifest);
 }

@@ -1,4 +1,7 @@
 using Grekov.Abstractions;
+using Grekov.Abstractions.Definitions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Definitions.Values;
 using Grekov.Definitions.Materializations;
 
 namespace Grekov.Tests.Shared.Definitions;

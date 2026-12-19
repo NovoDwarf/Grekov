@@ -1,5 +1,4 @@
-using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Values;
 
 namespace Grekov.Tests.Shared.Definitions;
 

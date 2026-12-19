@@ -1,11 +1,9 @@
 using Grekov.Binary;
 using Grekov.Builders;
-using Grekov.Extensions;
-using Grekov.Providers.Binary;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Grekov.Extensions;
+namespace Grekov.Providers.Binary.Extensions;
 
 public static class GrekovProviderBuilderExtensions
 {

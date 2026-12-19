@@ -1,79 +1,42 @@
 <Project>
 
-    <!-- CORE -->
-
     <PropertyGroup>
-        <GrekovVersion>1.2.0-dev3</GrekovVersion>
-        <GrekovAssemblyVersion>1.2.0.3</GrekovAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovAbstractionsVersion>1.2.0-dev3</GrekovAbstractionsVersion>
-        <GrekovAbstractionsAssemblyVersion>1.2.0.3</GrekovAbstractionsAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovReadersAbstractionsVersion>1.2.0-dev3</GrekovReadersAbstractionsVersion>
-        <GrekovReadersAbstractionsAssemblyVersion>1.2.0.3</GrekovReadersAbstractionsAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovBinaryVersion>1.2.0-dev3</GrekovBinaryVersion>
-        <GrekovBinaryAssemblyVersion>1.2.0.3</GrekovBinaryAssemblyVersion>
-    </PropertyGroup>
-
-    <!-- PROVIDERS -->
-
-    <PropertyGroup>
-        <GrekovProviderBinaryVersion>1.2.0-dev3</GrekovProviderBinaryVersion>
-        <GrekovProviderBinaryAssemblyVersion>1.2.0.3</GrekovProviderBinaryAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovProviderFSVersion>1.2.0-dev3</GrekovProviderFSVersion>
-        <GrekovProviderFSAssemblyVersion>1.2.0.3</GrekovProviderFSAssemblyVersion>
-    </PropertyGroup>
-
-    <!-- READERS -->
-
-    <PropertyGroup>
-        <GrekovReaderXmlVersion>1.2.0-dev3</GrekovReaderXmlVersion>
-        <GrekovReaderXmlAssemblyVersion>1.2.0.3</GrekovReaderXmlAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovReaderJsonVersion>$(GrekovVersion)</GrekovReaderJsonVersion>
-        <GrekovReaderJsonAssemblyVersion>$(GrekovAssemblyVersion)</GrekovReaderJsonAssemblyVersion>
-    </PropertyGroup>
-
-    <!-- STORAGES -->
-
-    <PropertyGroup>
-        <GrekovStorageInMemoryVersion>1.2.0-dev3</GrekovStorageInMemoryVersion>
-        <GrekovStorageInMemoryAssemblyVersion>1.2.0.3</GrekovStorageInMemoryAssemblyVersion>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <GrekovStorageDatabaseVersion>1.2.0-dev3</GrekovStorageDatabaseVersion>
-        <GrekovStorageDatabaseAssemblyVersion>1.2.0.3</GrekovStorageDatabaseAssemblyVersion>
-    </PropertyGroup>
-
-    <!-- PROPERTIES -->
-
-    <PropertyGroup>
+        <Version>1.2.0-rc.1</Version>
         <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
         <LangVersion>preview</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(IsPackable)' != 'false'">
+    <ItemGroup>
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.342" PrivateAssets="all" />
+        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1" PrivateAssets="all" />
+    </ItemGroup>
+
+    <PropertyGroup Condition="'$(MSBuildProjectDirectory)' == '$(MSBuildThisFileDirectory)Sources/$(MSBuildProjectName)' Or '$(MSBuildProjectDirectory)' == '$(MSBuildThisFileDirectory)Sources\$(MSBuildProjectName)'">
         <Authors>NovoDwarf</Authors>
         <Copyright>NovoDwarf</Copyright>
         <PackageProjectUrl>https://github.com/NovoDwarf/Grekov</PackageProjectUrl>
         <RepositoryUrl>https://github.com/NovoDwarf/Grekov</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageTags>modding;packages;definitions;dotnet</PackageTags>
+        <Product>Grekov</Product>
+        <DebugType>portable</DebugType>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
     </PropertyGroup>
 
+    <ItemGroup Condition="'$(PackageReadmeFile)' == 'README.md'">
+        <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <PackageIcon>icon.png</PackageIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory).github/assets/Grekov.png" Pack="true" PackagePath="icon.png" />
+    </ItemGroup>
 </Project>

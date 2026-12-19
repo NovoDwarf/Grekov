@@ -1,4 +1,4 @@
-namespace Grekov.Extensions;
+namespace Grekov.Providers.Binary;
 
 public sealed class BinaryOptions
 {

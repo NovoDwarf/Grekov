@@ -1,5 +1,7 @@
 using System.Text;
 using Grekov.Abstractions;
+using Grekov.Abstractions.Definitions.Reading;
+using Grekov.Abstractions.Definitions.Validation;
 using Grekov.Definitions.Registry;
 using Grekov.Readers.Json;
 using Grekov.Tests.Shared.Definitions;

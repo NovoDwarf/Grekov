@@ -1,5 +1,6 @@
 using Grekov.Abstractions;
-using Grekov.Abstractions.Interfaces.Definitions;
+using Grekov.Abstractions.Definitions.Catalog;
+using Grekov.Abstractions.Packaging;
 using Grekov.Localizations.Entities;
 
 namespace Grekov.Localizations.Services;
