@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovReadersAbstractionsVersion)</Version>
-        <AssemblyVersion>$(GrekovReadersAbstractionsAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovReadersAbstractionsAssemblyVersion)</FileVersion>
+        <Description>Shared infrastructure for Grekov definition readers.</Description>
     </PropertyGroup>
 
     <ItemGroup>

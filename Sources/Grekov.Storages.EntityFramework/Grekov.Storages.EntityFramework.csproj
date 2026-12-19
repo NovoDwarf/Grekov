@@ -1,12 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovStorageDatabaseVersion)</Version>
-        <AssemblyVersion>$(GrekovStorageDatabaseAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovStorageDatabaseAssemblyVersion)</FileVersion>
+        <Description>Entity Framework Core definition storage for Grekov.</Description>
     </PropertyGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\Grekov.Storages.Abstractions\Grekov.Storages.Abstractions.csproj" />
 		<ProjectReference Include="..\Grekov\Grekov.csproj" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.0" />

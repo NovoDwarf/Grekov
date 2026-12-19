@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovProviderFSVersion)</Version>
-        <AssemblyVersion>$(GrekovProviderFSAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovProviderFSAssemblyVersion)</FileVersion>
+        <Description>Discover Grekov packages from directories.</Description>
     </PropertyGroup>
 
     <ItemGroup>

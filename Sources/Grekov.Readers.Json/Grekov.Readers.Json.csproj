@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovReaderJsonVersion)</Version>
-        <AssemblyVersion>$(GrekovReaderJsonAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovReaderJsonAssemblyVersion)</FileVersion>
+        <Description>JSON definition reader for Grekov.</Description>
     </PropertyGroup>
 
     <ItemGroup>

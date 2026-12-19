@@ -1,9 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>$(GrekovBinaryVersion)</Version>
-        <AssemblyVersion>$(GrekovBinaryAssemblyVersion)</AssemblyVersion>
-        <FileVersion>$(GrekovBinaryAssemblyVersion)</FileVersion>
+        <Description>Read and write GPAK package archives.</Description>
     </PropertyGroup>
 
 </Project>
